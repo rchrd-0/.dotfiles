@@ -29,7 +29,9 @@ stow -t ~ config local vim zsh
 
 ## Project picker
 
-All three sessionizers use the same filtered directories in zoxide order.
+All three sessionizers list visited directories in zoxide order when they
+fall under the configured project paths and directly contain a `.git`
+directory or file. This includes linked worktrees and submodules.
 tmux and Herdr use the themed fzf picker from `pick-project`. Rex reads
 `pick-project --list` and shows those home-relative paths in its command palette.
 

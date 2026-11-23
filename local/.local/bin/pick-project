@@ -8,6 +8,7 @@ if [[ $# -gt 1 || ($# -eq 1 && "$1" != --list) ]]; then
 fi
 
 candidates() {
+  local relative
   # Preserve zoxide's ranking and restrict results to project roots. Compare
   # literal prefixes so punctuation in HOME is never treated as a regex.
   zoxide query -l | awk -v home="$HOME/" '
@@ -17,7 +18,12 @@ candidates() {
       if (lower ~ /^(\.dotfiles[^\/]*|\.config|proj|documents\/(development|obsidian-vaults))(\/|$)/ &&
           lower !~ /(^|\/)node_modules(\/|$)/ && !seen[$0]++) print relative
     }
-  '
+  ' | while IFS= read -r relative; do
+    # Linked worktrees and submodules can use a .git file.
+    if [[ -d "$HOME/$relative/.git" || -f "$HOME/$relative/.git" ]]; then
+      printf '%s\n' "$relative"
+    fi
+  done
 }
 
 if [[ "${1:-}" == --list ]]; then
