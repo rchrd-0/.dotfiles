@@ -26,7 +26,7 @@ if [[ "${1:-}" == --list ]]; then
 fi
 
 # Read the shared theme without loading an interactive shell or rewriting
-# current_theme. Every sessionizer uses the same layout and colors.
+# current_theme. The terminal pickers share this layout and these colors.
 fzf_config="$HOME/.config/fzf"
 fzf_theme=rose
 [[ ! -f "$fzf_config/current_theme" ]] || fzf_theme=$(<"$fzf_config/current_theme")

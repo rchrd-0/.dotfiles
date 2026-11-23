@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Requires the local Rex sessionizer_go action.
+# Open the native project picker or jump directly to a directory.
 set -euo pipefail
 
 client="${REX_CLIENT:-}"
@@ -26,30 +26,16 @@ if $list_only; then
   exec pick-project --list
 fi
 
-# Keep failures readable in the floating terminal, while cancellation is quiet.
-finish() {
-  local status=$?
-  trap - EXIT
-  if [[ $status -ne 0 && -t 0 && -n "$client" ]]; then
-    printf '\nSessionizer failed. Press Enter to close…' >&2
-    read -r _ || true
-  fi
-  exit "$status"
-}
-trap finish EXIT
-
-if [[ -z "$selected" ]]; then
-  selected=$(pick-project)
-  [[ -n "$selected" ]] || exit 0
+rex_args=(--autostart=false)
+action=(do sessionizer)
+if [[ -n "$selected" ]]; then
+  [[ -d "$selected" ]] || { printf 'Not a directory: %s\n' "$selected" >&2; exit 1; }
+  [[ "$selected" == /* ]] || selected="$PWD/$selected"
+  action=(do sessionizer_go "path=$selected")
 fi
 
-[[ -d "$selected" ]] || { printf 'Not a directory: %s\n' "$selected" >&2; exit 1; }
-# Lua canonicalizes once for both picker callbacks and direct action calls.
-[[ "$selected" == /* ]] || selected="$PWD/$selected"
-rex_args=(--autostart=false)
-action_args=("path=$selected")
 if [[ -n "$client" ]]; then
   rex_args+=(-C "$client")
-  action_args+=("client=$client")
+  action+=("client=$client")
 fi
-rex "${rex_args[@]}" do sessionizer_go "${action_args[@]}"
+exec rex "${rex_args[@]}" "${action[@]}"

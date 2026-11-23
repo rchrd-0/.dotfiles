@@ -29,11 +29,12 @@ stow -t ~ config local vim zsh
 
 ## Project picker
 
-`pick-project` shares the zoxide directory filters, fzf theme, and keyboard
-settings used by `tmux-sessionizer`, `herdr-sessionizer`, and `rex-sessionizer`.
-It prints an absolute path on selection, or nothing on cancellation. Errors
-return a nonzero exit status. `pick-project --list` shows the home-relative
-candidates in zoxide order without opening fzf.
+All three sessionizers use the same filtered directories in zoxide order.
+tmux and Herdr use the themed fzf picker from `pick-project`. Rex reads
+`pick-project --list` and shows those home-relative paths in its command palette.
 
-Each sessionizer also accepts a directory argument to bypass the picker. Rex's
-wrapper requires the locally configured `sessionizer_go` action.
+Run `rex-sessionizer` to open the palette. Selecting a project reuses its live
+indexed session or creates a session for that directory. Escape cancels the
+picker. Each sessionizer also accepts a directory argument for a direct jump.
+The Rex wrapper uses the locally configured `sessionizer` and `sessionizer_go`
+actions.
