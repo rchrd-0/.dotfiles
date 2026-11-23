@@ -55,7 +55,7 @@
           "options": {
             "style": "agnoster_short",
             "hide_root_location": false,
-            "max_depth": 3
+            "max_depth": 4
           },
           "style": "plain",
           "template": "{{ .Path }}",
@@ -83,7 +83,6 @@
       "newline": true,
       "segments": [
         {
-          // "foreground": "green",
           "foreground_templates": [
             "{{ if gt .Code 0 }}red{{ end }}",
             "{{ if eq .Code 0 }}green{{ end }}"

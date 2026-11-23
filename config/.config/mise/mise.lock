@@ -187,6 +187,17 @@ url = "https://github.com/railwayapp/cli/releases/download/v5.71.0/railway-v5.71
 url_api = "https://api.github.com/repos/railwayapp/cli/releases/assets/657624300"
 provenance = "github-attestations"
 
+[[tools.rclone]]
+version = "1.75.0"
+backend = "aqua:rclone/rclone"
+specifiers = ["latest"]
+
+[tools.rclone."platforms.macos-arm64"]
+checksum = "sha256:35e8f2a666ce789b29111db0dd843ddabc0d59c6b609d07bcaae5d1a07cba6f8"
+checksum_source = "mise-versions"
+url = "https://github.com/rclone/rclone/releases/download/v1.75.0/rclone-v1.75.0-osx-arm64.zip"
+url_api = "https://api.github.com/repos/rclone/rclone/releases/assets/496939862"
+
 [[tools.render]]
 version = "2.35.0"
 backend = "github:render-oss/cli"
