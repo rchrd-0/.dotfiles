@@ -13,11 +13,27 @@ usage() {
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --client) [[ $# -ge 2 && -n "$2" ]] || usage; client=$2; shift 2 ;;
-    --list) list_only=true; shift ;;
-    --) shift; [[ $# -eq 1 && -z "$selected" ]] || usage; selected=$1; shift ;;
-    -*) usage ;;
-    *) [[ -z "$selected" && -n "$1" ]] || usage; selected=$1; shift ;;
+  --client)
+    [[ $# -ge 2 && -n "$2" ]] || usage
+    client=$2
+    shift 2
+    ;;
+  --list)
+    list_only=true
+    shift
+    ;;
+  --)
+    shift
+    [[ $# -eq 1 && -z "$selected" ]] || usage
+    selected=$1
+    shift
+    ;;
+  -*) usage ;;
+  *)
+    [[ -z "$selected" && -n "$1" ]] || usage
+    selected=$1
+    shift
+    ;;
   esac
 done
 [[ $list_only == false || -z "$selected" ]] || usage
@@ -29,7 +45,10 @@ fi
 rex_args=(--autostart=false)
 action=(do sessionizer)
 if [[ -n "$selected" ]]; then
-  [[ -d "$selected" ]] || { printf 'Not a directory: %s\n' "$selected" >&2; exit 1; }
+  [[ -d "$selected" ]] || {
+    printf 'Not a directory: %s\n' "$selected" >&2
+    exit 1
+  }
   [[ "$selected" == /* ]] || selected="$PWD/$selected"
   action=(do sessionizer_go "path=$selected")
 fi

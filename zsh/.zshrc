@@ -14,6 +14,7 @@ path=(
     /opt/homebrew/opt/libpq/bin
     /opt/homebrew/opt/mysql-client/bin
     /opt/homebrew/bin
+    /opt/homebrew/sbin
     $HOME/.composer/vendor/bin
     $HOME/.local/bin
     $ANDROID_HOME/emulator
